@@ -1,0 +1,1108 @@
+{
+  "01_character/down_01.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/down_02.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/down_03.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/down_04.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/left_01.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/left_02.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/left_03.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/left_04.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/right_01.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/right_02.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/right_03.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/right_04.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/up_01.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/up_02.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/up_03.png": {
+    "w": 107,
+    "h": 108
+  },
+  "01_character/up_04.png": {
+    "w": 107,
+    "h": 108
+  },
+  "02_buildings/fading_hearth.png": {
+    "w": 268,
+    "h": 262
+  },
+  "02_buildings/healers_cabin.png": {
+    "w": 271,
+    "h": 262
+  },
+  "02_buildings/herbalist_shed.png": {
+    "w": 269,
+    "h": 262
+  },
+  "02_buildings/rune_shrine.png": {
+    "w": 278,
+    "h": 262
+  },
+  "03_nature/campfire.png": {
+    "w": 129,
+    "h": 133
+  },
+  "03_nature/fallen_log.png": {
+    "w": 272,
+    "h": 133
+  },
+  "03_nature/herb_01.png": {
+    "w": 84,
+    "h": 96
+  },
+  "03_nature/herb_02.png": {
+    "w": 82,
+    "h": 96
+  },
+  "03_nature/herb_03.png": {
+    "w": 79,
+    "h": 96
+  },
+  "03_nature/mushroom_01.png": {
+    "w": 103,
+    "h": 113
+  },
+  "03_nature/mushroom_02.png": {
+    "w": 93,
+    "h": 113
+  },
+  "03_nature/mushroom_03.png": {
+    "w": 101,
+    "h": 113
+  },
+  "03_nature/oak_01.png": {
+    "w": 247,
+    "h": 259
+  },
+  "03_nature/oak_02.png": {
+    "w": 257,
+    "h": 191
+  },
+  "03_nature/standing_stone_01.png": {
+    "w": 102,
+    "h": 133
+  },
+  "03_nature/standing_stone_02.png": {
+    "w": 97,
+    "h": 133
+  },
+  "04_icons/crescent_twig.png": {
+    "w": 153,
+    "h": 148
+  },
+  "04_icons/firewood.png": {
+    "w": 161,
+    "h": 148
+  },
+  "04_icons/herb_bundle.png": {
+    "w": 135,
+    "h": 148
+  },
+  "04_icons/potion.png": {
+    "w": 135,
+    "h": 148
+  },
+  "04_icons/rune_stone.png": {
+    "w": 138,
+    "h": 148
+  },
+  "04_icons/sacred_flame.png": {
+    "w": 118,
+    "h": 148
+  },
+  "05_portraits/healer.png": {
+    "w": 308,
+    "h": 275
+  },
+  "05_portraits/old_oracle.png": {
+    "w": 367,
+    "h": 275
+  },
+  "06_world_expansion/01_buildings/alchemist_workshop.png": {
+    "w": 272,
+    "h": 368
+  },
+  "06_world_expansion/01_buildings/mage_academy.png": {
+    "w": 227,
+    "h": 380
+  },
+  "06_world_expansion/01_buildings/villager_cottage.png": {
+    "w": 258,
+    "h": 274
+  },
+  "06_world_expansion/01_buildings/woodcutter_shed.png": {
+    "w": 281,
+    "h": 254
+  },
+  "06_world_expansion/02_landmarks/ancient_cave_entrance.png": {
+    "w": 384,
+    "h": 297
+  },
+  "06_world_expansion/02_landmarks/ancient_lake_dock.png": {
+    "w": 343,
+    "h": 275
+  },
+  "06_world_expansion/02_landmarks/wooden_footbridge.png": {
+    "w": 346,
+    "h": 144
+  },
+  "06_world_expansion/03_nature/amber_ore_vein.png": {
+    "w": 176,
+    "h": 145
+  },
+  "06_world_expansion/03_nature/cattail_reeds.png": {
+    "w": 173,
+    "h": 151
+  },
+  "06_world_expansion/03_nature/cyan_ore_vein.png": {
+    "w": 175,
+    "h": 139
+  },
+  "06_world_expansion/03_nature/dark_spruce_01.png": {
+    "w": 165,
+    "h": 224
+  },
+  "06_world_expansion/03_nature/dark_spruce_02.png": {
+    "w": 137,
+    "h": 214
+  },
+  "06_world_expansion/03_nature/purple_mushrooms_01.png": {
+    "w": 115,
+    "h": 119
+  },
+  "06_world_expansion/03_nature/purple_mushrooms_02.png": {
+    "w": 105,
+    "h": 116
+  },
+  "06_world_expansion/03_nature/swamp_willow_01.png": {
+    "w": 253,
+    "h": 227
+  },
+  "06_world_expansion/03_nature/swamp_willow_02.png": {
+    "w": 225,
+    "h": 216
+  },
+  "06_world_expansion/03_nature/water_lily_cluster.png": {
+    "w": 178,
+    "h": 108
+  },
+  "06_world_expansion/03_nature/wooden_signpost.png": {
+    "w": 136,
+    "h": 182
+  },
+  "06_world_expansion/04_icons/apprentice_hat_staff.png": {
+    "w": 229,
+    "h": 185
+  },
+  "06_world_expansion/04_icons/gold_pagan_coin.png": {
+    "w": 147,
+    "h": 149
+  },
+  "06_world_expansion/04_icons/mana_crystal.png": {
+    "w": 132,
+    "h": 158
+  },
+  "06_world_expansion/04_icons/raw_iron_ore.png": {
+    "w": 149,
+    "h": 136
+  },
+  "07_npcs_and_dungeon/01_villagers_helpers/apprentice_mage.png": {
+    "w": 197,
+    "h": 240
+  },
+  "07_npcs_and_dungeon/01_villagers_helpers/forest_hunter.png": {
+    "w": 182,
+    "h": 245
+  },
+  "07_npcs_and_dungeon/01_villagers_helpers/mossy_stone_golem.png": {
+    "w": 252,
+    "h": 244
+  },
+  "07_npcs_and_dungeon/01_villagers_helpers/pagan_blacksmith.png": {
+    "w": 209,
+    "h": 260
+  },
+  "07_npcs_and_dungeon/02_dungeon_monsters/ancient_skeleton_warrior.png": {
+    "w": 219,
+    "h": 251
+  },
+  "07_npcs_and_dungeon/02_dungeon_monsters/cave_slime.png": {
+    "w": 228,
+    "h": 191
+  },
+  "07_npcs_and_dungeon/02_dungeon_monsters/corrupted_forest_guardian.png": {
+    "w": 369,
+    "h": 365
+  },
+  "07_npcs_and_dungeon/02_dungeon_monsters/shadow_wisp.png": {
+    "w": 175,
+    "h": 271
+  },
+  "07_npcs_and_dungeon/03_dungeon_props_loot/ancient_bone_pile.png": {
+    "w": 191,
+    "h": 160
+  },
+  "07_npcs_and_dungeon/03_dungeon_props_loot/ancient_treasure_chest.png": {
+    "w": 212,
+    "h": 179
+  },
+  "07_npcs_and_dungeon/03_dungeon_props_loot/mana_crystal_cluster.png": {
+    "w": 173,
+    "h": 200
+  },
+  "07_npcs_and_dungeon/03_dungeon_props_loot/runic_teleport_portal.png": {
+    "w": 304,
+    "h": 275
+  },
+  "07_npcs_and_dungeon/03_dungeon_props_loot/stone_dungeon_brazier.png": {
+    "w": 150,
+    "h": 241
+  },
+  "07_npcs_and_dungeon/04_combat_magic_icons/ancient_scroll_relic.png": {
+    "w": 279,
+    "h": 241
+  },
+  "07_npcs_and_dungeon/04_combat_magic_icons/fireball_spell.png": {
+    "w": 220,
+    "h": 208
+  },
+  "07_npcs_and_dungeon/04_combat_magic_icons/red_health_vial.png": {
+    "w": 175,
+    "h": 211
+  },
+  "07_npcs_and_dungeon/04_combat_magic_icons/shield_ward_spell.png": {
+    "w": 190,
+    "h": 227
+  },
+  "08_farming_and_weapons/Defense_UI_Icons/01_wooden_defensive_barricade_palisade.png": {
+    "w": 287,
+    "h": 204
+  },
+  "08_farming_and_weapons/Defense_UI_Icons/02_watchtower_guard_post.png": {
+    "w": 207,
+    "h": 309
+  },
+  "08_farming_and_weapons/Defense_UI_Icons/03_golden_speedup_hourglass_icon.png": {
+    "w": 201,
+    "h": 214
+  },
+  "08_farming_and_weapons/Defense_UI_Icons/04_heart_trust_reputation_icon.png": {
+    "w": 227,
+    "h": 195
+  },
+  "08_farming_and_weapons/Farming_Plots/01_empty_tilled_dark_soil_plot.png": {
+    "w": 197,
+    "h": 178
+  },
+  "08_farming_and_weapons/Farming_Plots/02_stage1_seedlings_plot.png": {
+    "w": 199,
+    "h": 178
+  },
+  "08_farming_and_weapons/Farming_Plots/03_stage2_leafy_herbs_plot.png": {
+    "w": 199,
+    "h": 178
+  },
+  "08_farming_and_weapons/Farming_Plots/04_stage3_moonflower_crop_ready.png": {
+    "w": 199,
+    "h": 195
+  },
+  "08_farming_and_weapons/Farming_Plots/05_stage3_dark_swamp_mushroom_crop_ready.png": {
+    "w": 205,
+    "h": 179
+  },
+  "08_farming_and_weapons/Weapons_Tools_Icons/01_rustic_wooden_staff_club.png": {
+    "w": 161,
+    "h": 248
+  },
+  "08_farming_and_weapons/Weapons_Tools_Icons/02_forged_iron_sword.png": {
+    "w": 177,
+    "h": 238
+  },
+  "08_farming_and_weapons/Weapons_Tools_Icons/03_glowing_runic_staff.png": {
+    "w": 165,
+    "h": 278
+  },
+  "08_farming_and_weapons/Weapons_Tools_Icons/04_iron_hoe_farming_tool.png": {
+    "w": 194,
+    "h": 228
+  },
+  "08_farming_and_weapons/Weapons_Tools_Icons/05_seed_pouch.png": {
+    "w": 206,
+    "h": 206
+  },
+  "08_farming_and_weapons/Zone_Obstacles_World_Props/01_broken_wooden_bridge.png": {
+    "w": 315,
+    "h": 205
+  },
+  "08_farming_and_weapons/Zone_Obstacles_World_Props/02_huge_cracked_boulder_rockslide.png": {
+    "w": 248,
+    "h": 234
+  },
+  "08_farming_and_weapons/Zone_Obstacles_World_Props/03_thorny_brambles_mystical_fog_barrier.png": {
+    "w": 267,
+    "h": 210
+  },
+  "08_farming_and_weapons/Zone_Obstacles_World_Props/04_blacksmith_anvil_forge.png": {
+    "w": 281,
+    "h": 268
+  },
+  "09_npc_animations/apprentice/down_01.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/down_02.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/down_03.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/down_04.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/left_01.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/left_02.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/left_03.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/left_04.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/right_01.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/right_02.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/right_03.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/right_04.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/up_01.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/up_02.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/up_03.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/apprentice/up_04.png": {
+    "w": 185,
+    "h": 242
+  },
+  "09_npc_animations/blacksmith/down_01.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/down_02.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/down_03.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/down_04.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/left_01.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/left_02.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/left_03.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/left_04.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/right_01.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/right_02.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/right_03.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/right_04.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/up_01.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/up_02.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/up_03.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/blacksmith/up_04.png": {
+    "w": 186,
+    "h": 271
+  },
+  "09_npc_animations/golem/down_01.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/down_02.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/down_03.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/down_04.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/left_01.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/left_02.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/left_03.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/left_04.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/right_01.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/right_02.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/right_03.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/right_04.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/up_01.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/up_02.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/up_03.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/golem/up_04.png": {
+    "w": 240,
+    "h": 251
+  },
+  "09_npc_animations/hunter/down_01.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/down_02.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/down_03.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/down_04.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/left_01.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/left_02.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/left_03.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/left_04.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/right_01.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/right_02.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/right_03.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/right_04.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/up_01.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/up_02.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/up_03.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/hunter/up_04.png": {
+    "w": 167,
+    "h": 269
+  },
+  "09_npc_animations/oracle/down_01.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/down_02.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/down_03.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/down_04.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/left_01.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/left_02.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/left_03.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/left_04.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/right_01.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/right_02.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/right_03.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/right_04.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/up_01.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/up_02.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/up_03.png": {
+    "w": 206,
+    "h": 254
+  },
+  "09_npc_animations/oracle/up_04.png": {
+    "w": 206,
+    "h": 254
+  },
+  "10_enemy_animations/boss/attack_01.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/attack_02.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/attack_03.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/attack_04.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/walk_01.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/walk_02.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/walk_03.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/boss/walk_04.png": {
+    "w": 432,
+    "h": 386
+  },
+  "10_enemy_animations/cultist/attack_01.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/attack_02.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/attack_03.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/attack_04.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/walk_01.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/walk_02.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/walk_03.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/cultist/walk_04.png": {
+    "w": 443,
+    "h": 358
+  },
+  "10_enemy_animations/skeleton/attack_01.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/attack_02.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/attack_03.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/attack_04.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/walk_01.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/walk_02.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/walk_03.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/skeleton/walk_04.png": {
+    "w": 320,
+    "h": 387
+  },
+  "10_enemy_animations/slime/attack_01.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/attack_02.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/attack_03.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/attack_04.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/walk_01.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/walk_02.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/walk_03.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/slime/walk_04.png": {
+    "w": 429,
+    "h": 343
+  },
+  "10_enemy_animations/wisp/attack_01.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/attack_02.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/attack_03.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/attack_04.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/walk_01.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/walk_02.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/walk_03.png": {
+    "w": 393,
+    "h": 380
+  },
+  "10_enemy_animations/wisp/walk_04.png": {
+    "w": 393,
+    "h": 380
+  },
+  "11_elemental_spells/air/hit_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/hit_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/hit_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/hit_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/proj_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/proj_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/proj_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/air/proj_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/hit_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/hit_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/hit_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/hit_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/proj_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/proj_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/proj_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/earth/proj_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/hit_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/hit_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/hit_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/hit_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/proj_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/proj_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/proj_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/fire/proj_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/icons/icon_air.png": {
+    "w": 160,
+    "h": 160
+  },
+  "11_elemental_spells/icons/icon_earth.png": {
+    "w": 160,
+    "h": 160
+  },
+  "11_elemental_spells/icons/icon_fire.png": {
+    "w": 160,
+    "h": 160
+  },
+  "11_elemental_spells/icons/icon_water.png": {
+    "w": 160,
+    "h": 160
+  },
+  "11_elemental_spells/water/hit_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/hit_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/hit_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/hit_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/proj_01.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/proj_02.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/proj_03.png": {
+    "w": 208,
+    "h": 176
+  },
+  "11_elemental_spells/water/proj_04.png": {
+    "w": 208,
+    "h": 176
+  },
+  "12_environment_and_trees/tiles/cave_floor.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/tiles/dirt_path.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/tiles/grass_01.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/tiles/grass_02.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/tiles/grass_03.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/tiles/swamp_ground.png": {
+    "w": 56,
+    "h": 56,
+    "seamlessTile": true
+  },
+  "12_environment_and_trees/trees/ancient_oak_01.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/ancient_oak_02.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/ancient_oak_03.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/ancient_oak_04.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/birch_mystic_01.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/birch_mystic_02.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/birch_mystic_03.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/birch_mystic_04.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/dark_pine_01.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/dark_pine_02.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/dark_pine_03.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/dark_pine_04.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/swamp_willow_01.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/swamp_willow_02.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/swamp_willow_03.png": {
+    "w": 320,
+    "h": 272
+  },
+  "12_environment_and_trees/trees/swamp_willow_04.png": {
+    "w": 320,
+    "h": 272
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.sonenocak.app",
+  "appName": "Sönen Ocak",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
