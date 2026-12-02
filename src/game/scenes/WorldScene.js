@@ -27,6 +27,11 @@ const SPEED = 235;
 const PICK_RANGE = 68;
 const BUILDING_RANGE = 115;
 const UI_DEPTH = 100000;
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    /Android|iPhone|iPad/i.test(navigator.userAgent));
 
 export default class WorldScene extends Phaser.Scene {
   constructor() {
@@ -159,23 +164,27 @@ export default class WorldScene extends Phaser.Scene {
 
     // ----- Dekoratif yapılar (köprü, sazlık, nilüfer, kamp ateşi, köylü kulübesi) -----
     this.flickerGlows = [];
+    this.propSprites = [];
     for (const pr of layout.props) {
       const img = this.add.image(pr.x, pr.y, pr.key).setOrigin(0.5, 0.9);
       const scale = pr.w ? pr.w / img.width : pr.h / img.height;
       img.setScale(scale);
       img.setDepth(pr.groundLayer ? -5000 : pr.y);
       if (pr.solid) this.addSolid(pr.x, pr.y - pr.solid[1] / 2 - 6, pr.solid[0], pr.solid[1]);
+      let glow = null;
       if (pr.glow) {
-        const g = this.add.image(pr.x, pr.y - 22, 'glow').setTint(pr.glow)
+        glow = this.add.image(pr.x, pr.y - 22, 'glow').setTint(pr.glow)
           .setBlendMode(Phaser.BlendModes.ADD).setScale(3.0).setAlpha(0.42).setDepth(UI_DEPTH - 20);
-        this.flickerGlows.push({ sprite: g, baseScale: 3.0, baseAlpha: 0.42 });
+        this.flickerGlows.push({ sprite: glow, baseScale: 3.0, baseAlpha: 0.42 });
       }
+      this.propSprites.push({ x: pr.x, y: pr.y, img, glow });
     }
 
     // ----- Animasyonları önceden tanımla (ağaçlar, NPC'ler, düşmanlar, büyüler) -----
     this.createAnimations();
 
-    // ----- Rüzgârda Sallanan Animasyonlu Ağaçlar -----
+    // ----- Rüzgârda Sallanan Animasyonlu Ağaçlar (Kamera dışı otomatik gizlenir & duraklatılır) -----
+    this.treeSprites = [];
     for (const t of layout.trees) {
       const sp = this.add.sprite(t.x, t.y, `tree_${t.key}_01`).setOrigin(0.5, 0.92);
       const baseH = t.key === 'dark_pine' ? 245 : t.key === 'birch_mystic' ? 230 : 255;
@@ -185,15 +194,18 @@ export default class WorldScene extends Phaser.Scene {
       sp.anims.play({ key: `tree_sway_${t.key}`, startFrame: Math.floor(Math.random() * 6) });
       sp.anims.timeScale = 0.85 + Math.random() * 0.3;
       this.addSolid(t.x, t.y - 10 * t.s, 44 * t.s, 22 * t.s);
+      this.treeSprites.push(sp);
     }
 
     // ----- Dikili taşlar -----
+    this.stoneSprites = [];
     for (const s of layout.stones) {
       const img = this.add.image(s.x, s.y, `n_standing_stone_0${s.v}`).setOrigin(0.5, 0.92);
       img.setScale(92 / img.height).setDepth(s.y);
       this.addSolid(s.x, s.y - 8, 40, 18);
       const g = this.add.image(s.x, s.y - 40, 'glow').setTint(0x7fd6ff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.14).setScale(0.85).setDepth(s.y - 1);
-      this.tweens.add({ targets: g, alpha: 0.3, duration: 1800 + (s.x % 900), yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const tw = this.tweens.add({ targets: g, alpha: 0.3, duration: 1800 + (s.x % 900), yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.stoneSprites.push({ x: s.x, y: s.y, img, glow: g, tween: tw });
     }
 
     // ----- Etkileşimli Landmarklar (Mağara Girişi, Yol Tabelası, Göl İskelesi, Zindan Portalı) -----
@@ -368,7 +380,11 @@ export default class WorldScene extends Phaser.Scene {
     this.events.once('destroy', () => this.cleanup());
     this.currentTarget = null;
     this.lastPosEmit = 0;
+    this.lastPosNx = -1;
+    this.lastPosNy = -1;
     this.lastCombatEmit = 0;
+    this.lastCombatSig = '';
+    this.lastCullAt = 0;
     this.lastFarmTick = 0;
     this.lastStepAt = 0;
     this.lastAmbientAt = 0;
@@ -562,7 +578,8 @@ export default class WorldScene extends Phaser.Scene {
       dungeon: [0xc97dff, 0x62f2ff, 0xff8a5c],
     }[this.zoneId] || [0xd8ff7a];
 
-    for (let i = 0; i < 60; i++) {
+    const fireflyCount = IS_MOBILE ? 16 : 42;
+    for (let i = 0; i < fireflyCount; i++) {
       const x = rnd.between(80, WORLD_W - 80), y = rnd.between(180, WORLD_H - 80);
       const tint = rnd.pick(palette);
       const f = this.add.image(x, y, 'dot').setTint(tint)
@@ -704,13 +721,16 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   updateAmbientParticles(time) {
-    if (time - this.lastAmbientAt < 420) return;
+    if (time - this.lastAmbientAt < (IS_MOBILE ? 1250 : 450)) return;
     this.lastAmbientAt = time;
     const game = getGame();
+    const cam = this.cameras.main;
+    const view = cam.worldView;
+    const inView = (x, y) => x >= view.x - 120 && x <= view.right + 120 && y >= view.y - 120 && y <= view.bottom + 120;
 
-    // 1) Ocak, kamp ateşi, mangal ve demirci ocağından yükselen kor kıvılcımları
+    // 1) Ocak, kamp ateşi, mangal ve demirci ocağından yükselen kor kıvılcımları (sadece kamera içindekiler)
     for (const src of this.emberSources) {
-      if (Math.random() > 0.65) continue;
+      if (!inView(src.x, src.y) || Math.random() > (IS_MOBILE ? 0.45 : 0.65)) continue;
       const ember = this.add.image(src.x + Phaser.Math.Between(-14, 14), src.y, 'dot')
         .setTint(Phaser.Math.RND.pick([0xffb347, 0xff6b2b, 0xfff0a0]))
         .setBlendMode(Phaser.BlendModes.ADD).setScale(1.6).setDepth(UI_DEPTH - 16);
@@ -1523,7 +1543,7 @@ export default class WorldScene extends Phaser.Scene {
       onRaidWon();
     }
 
-    if (time - this.lastCombatEmit > 120) {
+    if (time - this.lastCombatEmit > 250) {
       this.lastCombatEmit = time;
       this.emitCombatState(time);
     }
@@ -1631,22 +1651,114 @@ export default class WorldScene extends Phaser.Scene {
     }
   }
 
-  emitCombatState(time) {
+  emitCombatState(time, force = false) {
     const boss = this.enemies?.find((e) => e.def.isBoss && e.alive);
+    const inDungeon = this.zoneId === 'dungeon' || this.raidActive || this.zoneId === 'south' || this.zoneId === 'west';
+    const mana = Math.floor(this.mana);
+    const cdF = Math.ceil(Math.max(0, (this.spellCd?.fire || 0) - time) / 100);
+    const cdW = Math.ceil(Math.max(0, (this.spellCd?.water || 0) - time) / 100);
+    const cdE = Math.ceil(Math.max(0, (this.spellCd?.earth || 0) - time) / 100);
+    const cdA = Math.ceil(Math.max(0, (this.spellCd?.air || 0) - time) / 100);
+    const sig = `${inDungeon}|${this.hp}|${mana}|${cdF}|${cdW}|${cdE}|${cdA}|${boss ? boss.hp : -1}`;
+    if (!force && sig === this.lastCombatSig) return;
+    this.lastCombatSig = sig;
     events.emit('combatState', {
-      inDungeon: this.zoneId === 'dungeon' || this.raidActive || this.zoneId === 'south' || this.zoneId === 'west',
+      inDungeon,
       hp: this.hp,
       maxHp: this.maxHp,
-      mana: Math.floor(this.mana),
+      mana,
       maxMana: this.maxMana,
       cds: {
-        fire: Math.max(0, (this.spellCd?.fire || 0) - time),
-        water: Math.max(0, (this.spellCd?.water || 0) - time),
-        earth: Math.max(0, (this.spellCd?.earth || 0) - time),
-        air: Math.max(0, (this.spellCd?.air || 0) - time),
+        fire: cdF * 100,
+        water: cdW * 100,
+        earth: cdE * 100,
+        air: cdA * 100,
       },
       boss: boss ? { name: boss.def.name, hp: boss.hp, maxHp: boss.maxHp } : null,
     });
+  }
+
+  // ---------- Kamera Dışı Gizleme (Camera Culling) ----------
+  updateCameraCulling(time) {
+    if (time - this.lastCullAt < 150) return;
+    this.lastCullAt = time;
+    const v = this.cameras.main.worldView;
+    const pad = 280;
+    const l = v.x - pad, r = v.right + pad, t = v.y - pad, b = v.bottom + pad;
+
+    // 1) Animasyonlu ağaçlar: ekran dışındayken gizle ve animasyonu duraklat
+    if (this.treeSprites) {
+      for (const sp of this.treeSprites) {
+        const vis = sp.x >= l && sp.x <= r && sp.y >= t && sp.y <= b;
+        if (sp.visible !== vis) {
+          sp.setVisible(vis);
+          if (vis) sp.anims.resume();
+          else sp.anims.pause();
+        }
+      }
+    }
+    // 2) Dekoratif yapılar ve dikili taşlar
+    if (this.propSprites) {
+      for (const p of this.propSprites) {
+        const vis = p.x >= l && p.x <= r && p.y >= t && p.y <= b;
+        if (p.img.visible !== vis) {
+          p.img.setVisible(vis);
+          if (p.glow) p.glow.setVisible(vis);
+        }
+      }
+    }
+    if (this.stoneSprites) {
+      for (const s of this.stoneSprites) {
+        const vis = s.x >= l && s.x <= r && s.y >= t && s.y <= b;
+        if (s.img.visible !== vis) {
+          s.img.setVisible(vis);
+          s.glow.setVisible(vis);
+          if (vis) s.tween.resume();
+          else s.tween.pause();
+        }
+      }
+    }
+    // 3) Toplanabilirler
+    if (this.items) {
+      for (const it of this.items) {
+        if (!it.active) continue;
+        const vis = it.x >= l && it.x <= r && it.y >= t && it.y <= b;
+        if (it.img.visible !== vis) {
+          it.img.setVisible(vis);
+          it.glow.setVisible(vis);
+          it.sparkle.setVisible(vis);
+          if (vis) it.pulse.resume();
+          else it.pulse.pause();
+        }
+      }
+    }
+    // 4) NPC'ler ve yardımcılar
+    if (this.villagers) {
+      for (const npc of this.villagers) {
+        const vis = npc.x >= l && npc.x <= r && npc.y >= t && npc.y <= b;
+        if (npc.img.visible !== vis) {
+          npc.img.setVisible(vis);
+          npc.shadow.setVisible(vis);
+          npc.aura?.setVisible(vis);
+          npc.label.setVisible(vis);
+          if (vis) npc.img.anims.resume();
+          else npc.img.anims.pause();
+        }
+      }
+    }
+    if (this.helperNpcs) {
+      for (const h of this.helperNpcs) {
+        const vis = h.x >= l && h.x <= r && h.y >= t && h.y <= b;
+        if (h.sprite.visible !== vis) {
+          h.sprite.setVisible(vis);
+          h.shadow.setVisible(vis);
+          h.glow.setVisible(vis);
+          h.label.setVisible(vis);
+          if (vis) h.sprite.anims.resume();
+          else h.sprite.anims.pause();
+        }
+      }
+    }
   }
 
   // ---------- Bölge Geçişi ----------
@@ -1692,6 +1804,7 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    this.updateCameraCulling(time);
     this.updateHelpers(time, delta);
     this.updateCombat(time, delta);
     this.updateAmbientParticles(time);
@@ -1733,28 +1846,37 @@ export default class WorldScene extends Phaser.Scene {
     p.setDepth(p.y);
     this.playerShadow.setPosition(p.x, p.y - 3).setDepth(p.y - 2);
 
-    // Mini-harita için oyuncu konumunu periyodik bildir
-    if (time - this.lastPosEmit > 100) {
+    // Mini-harita için oyuncu konumunu saniyede en fazla 4 kez (250ms) ve yalnızca değişince bildir
+    if (time - this.lastPosEmit > 250) {
       this.lastPosEmit = time;
-      events.emit('playerPos', { zone: this.zoneId, nx: p.x / WORLD_W, ny: p.y / WORLD_H });
+      const nx = p.x / WORLD_W, ny = p.y / WORLD_H;
+      if (Math.abs(nx - this.lastPosNx) > 0.004 || Math.abs(ny - this.lastPosNy) > 0.004) {
+        this.lastPosNx = nx;
+        this.lastPosNy = ny;
+        events.emit('playerPos', { zone: this.zoneId, nx, ny });
+      }
     }
 
-    // Işık titreşimi
+    // Işık titreşimi (sadece görünür olanlar)
     const flick = Math.sin(time * 0.011) * 0.05 + Math.sin(time * 0.027) * 0.04;
     for (const fg of this.flickerGlows) {
+      if (!fg.sprite.visible) continue;
       fg.sprite.setAlpha(fg.baseAlpha + flick).setScale(fg.baseScale + flick * 1.8);
     }
     const hearth = this.buildings.fading_hearth;
     if (hearth?.light) hearth.light.setAlpha(0.32 + flick * 1.2).setScale((hearth.lightBase || 2) + flick * 2);
 
-    // Bina etiketlerinde ve tarla sayaçlarında geri sayım
+    // Bina etiketlerinde ve tarla sayaçlarında geri sayım (1 sn aralıkla)
     const game = getGame();
-    if (game.construction && this.buildings[game.construction.key]) {
-      this.updateBuildingLabel(game.construction.key, game);
-    }
-    if (this.zoneId === 'center' && time - this.lastFarmTick > 500) {
+    if (this.zoneId === 'center' && time - this.lastFarmTick > 1000) {
       this.lastFarmTick = time;
+      if (game.construction && this.buildings[game.construction.key]) {
+        this.updateBuildingLabel(game.construction.key, game);
+      }
       this.syncFarmPlots(game);
+    } else if (game.construction && this.buildings[game.construction.key] && time - this.lastFarmTick > 1000) {
+      this.lastFarmTick = time;
+      this.updateBuildingLabel(game.construction.key, game);
     }
 
     // Çıkış kapısı kontrolü

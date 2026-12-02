@@ -8,7 +8,12 @@ export const CY = WORLD_H / 2; // 1900
 export const ROAD_Y = CY + 40; // 1940
 export const PLAZA_RX = 680;
 export const PLAZA_RY = 540;
-export const GROUND_SCALE = 2; // 2600x1900 gerçek piksel tile zemini 2x büyütülür (net 16-bit görünüm)
+const IS_MOBILE_DEVICE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    /Android|iPhone|iPad/i.test(navigator.userAgent));
+export const GROUND_SCALE = IS_MOBILE_DEVICE ? 4 : 2; // Mobilde 4x daha az VRAM (1300x950), masaüstünde 2600x1900
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -128,7 +133,7 @@ export function generateGroundCanvas(zoneId, tileImgs = null) {
   ctx.imageSmoothingEnabled = false;
 
   const seedBase = { center: 4242, north: 7111, west: 8222, east: 9333, south: 5444, dungeon: 6555 }[zoneId] || 1111;
-  const TILE = 48; // dünya koordinatında 96x96 piksel karo
+  const TILE = Math.round(96 / GROUND_SCALE); // dünya koordinatında sabit 96x96 piksel karo
 
   // 1) Dikişsiz zemin karolarını rastgele 90/180/270° döndürme + aynalama ile döşe
   const grassList = tileImgs ? [tileImgs.grass_01, tileImgs.grass_02, tileImgs.grass_03].filter(Boolean) : [];

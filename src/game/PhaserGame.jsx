@@ -12,6 +12,10 @@ export default function PhaserGame() {
 
     const start = () => {
       if (cancelled || !hostRef.current) return;
+      const isMobile =
+        window.matchMedia?.('(pointer: coarse)').matches ||
+        'ontouchstart' in window ||
+        /Android|iPhone|iPad/i.test(navigator.userAgent);
       game = new Phaser.Game({
         type: Phaser.AUTO,
         parent: hostRef.current,
@@ -19,12 +23,22 @@ export default function PhaserGame() {
         pixelArt: true, // bulanıksız piksel sanat
         roundPixels: true,
         antialias: false,
+        render: {
+          pixelArt: true,
+          antialias: false,
+          roundPixels: true,
+          powerPreference: 'high-performance',
+          transparent: false,
+        },
         physics: { default: 'arcade', arcade: { debug: false } },
         scale: {
           mode: Phaser.Scale.RESIZE,
           width: '100%',
           height: '100%',
+          zoom: 1, // Mobilde 3x-4x DPR çarpanını 1 ile sınırla (4K render engeli)
+          autoRound: true,
         },
+        fps: { target: isMobile ? 60 : 60, forceSetTimeOut: false },
         input: { activePointers: 3 },
         scene: [WorldScene],
       });

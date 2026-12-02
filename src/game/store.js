@@ -1369,8 +1369,8 @@ export function startGameLoop() {
   maybeTriggerStory();
   emitChange();
 
-  const t = setInterval(tick, 500);
-  const s = setInterval(saveGame, 5000);
+  const t = setInterval(tick, 1000);
+  const s = setInterval(saveGame, 6000);
   const onHide = () => saveGame();
   document.addEventListener('visibilitychange', onHide);
   window.addEventListener('beforeunload', onHide);
